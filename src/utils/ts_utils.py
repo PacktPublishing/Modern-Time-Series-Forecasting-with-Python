@@ -56,6 +56,11 @@ def forecast_bias(actual_series: Union[TimeSeries, Sequence[TimeSeries], np.ndar
     .. math:: 100 \\cdot \\frac{\\sum_{t=1}^{T}{y_t}
               - \\sum_{t=1}^{T}{\\hat{y}_t}}{\\sum_{t=1}^{T}{y_t}}.
 
+    This helper subtracts forecasts from actuals. When the sum of actuals is
+    positive, a positive bias indicates underforecasting and a negative bias
+    indicates overforecasting. The opposite convention (forecasts minus
+    actuals) reverses these signs.
+
     If any of the series is stochastic (containing several samples), the median sample value is considered.
 
     Parameters
@@ -91,7 +96,14 @@ def forecast_bias(actual_series: Union[TimeSeries, Sequence[TimeSeries], np.ndar
     Returns
     -------
     float
-        The Forecast Bias (OPE)
+        The forecast bias as a percentage.
+
+    Examples
+    --------
+    >>> print(forecast_bias(np.array([100]), np.array([90])))
+    10.0
+    >>> print(forecast_bias(np.array([100]), np.array([110])))
+    -10.0
     """
     assert type(actual_series) is type(pred_series), "actual_series and pred_series should be of same type."
     if isinstance(actual_series, np.ndarray):
